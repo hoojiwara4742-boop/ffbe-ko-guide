@@ -1,0 +1,6 @@
+.work/
+scripts/
+screenshots/
+REPORT.md
+__pycache__/
+*.pyc
