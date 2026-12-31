@@ -44,8 +44,16 @@
         <span class="btn-sub">명예의 전당 · 다크 비전 인기 유닛 · 허수아비 피해량 · 친구 명함</span>
       </a>
       <a class="btn" href="#upgrade-launcher">
-        <span class="btn-main">버전업 런처 안내</span>
+        <span class="btn-main">리뉴얼판 안내</span>
         <span class="btn-sub">용량이 걱정될 때 보는 방법</span>
+      </a>
+      <a class="btn" href="#treasure-navi">
+        <span class="btn-main">길안내 지도 사용법</span>
+        <span class="btn-sub">우리가 원하던 그 기능!! 실제 폰 화면 4장</span>
+      </a>
+      <a class="btn" href="#lab">
+        <span class="btn-main">⑤ 실험실 (시험 기능)</span>
+        <span class="btn-sub">원하실 때만 켜서 쓰는 자동 조작 3가지</span>
       </a>
     </nav>
 
@@ -80,7 +88,7 @@
 
   <section class="card" id="manual" aria-labelledby="manualTitle">
     <h2 id="manualTitle">큰 글씨 사용설명서</h2>
-    <p class="section-desc">전체 14장이에요. 쪽을 넘기거나 번호를 눌러 보세요. 그림을 누르면 크게 볼 수 있어요. 모르는 점은 공식 팬카페에서 물어봐 주세요.</p>
+    <p class="section-desc">전체 15장이에요. 쪽을 넘기거나 번호를 눌러 보세요. 그림을 누르면 크게 볼 수 있어요. 모르는 점은 공식 팬카페에서 물어봐 주세요.</p>
 
     <div class="manual-toolbar">
       <button type="button" class="tool-btn" id="viewAllBtn" aria-pressed="false">한 번에 쭉 보기</button>
@@ -89,10 +97,10 @@
     <div id="manualViewer" class="manual-viewer">
       <div class="manual-page-frame">
         <button type="button" id="manualImageBtn" class="manual-image-btn" aria-label="1쪽 크게 보기">
-          <img id="manualImage" src="assets/manual/manual_p01.png" width="1080" height="871" loading="lazy" alt="사용설명서 1쪽 / 14 — 시작과 세 가지 약속">
+          <img id="manualImage" src="assets/manual/manual_p01.png" width="1080" height="871" loading="lazy" alt="사용설명서 1쪽 / 15 — 시작과 세 가지 약속">
         </button>
       </div>
-      <p class="manual-counter" id="manualCounter" aria-live="polite">1 / 14 쪽</p>
+      <p class="manual-counter" id="manualCounter" aria-live="polite">1 / 15 쪽</p>
       <div class="manual-nav">
         <button type="button" id="prevBtn" class="nav-btn">← 이전 쪽</button>
         <button type="button" id="nextBtn" class="nav-btn">다음 쪽 →</button>
@@ -103,12 +111,161 @@
     </div>
 
     <div id="manualAll" class="manual-all" hidden>
-      <p class="status-line">한 번에 쭉 보기 — 위에서 아래로 14장이 이어집니다. 그림을 누르면 크게 볼 수 있어요.</p>
+      <p class="status-line">한 번에 쭉 보기 — 위에서 아래로 15장이 이어집니다. 그림을 누르면 크게 볼 수 있어요.</p>
     </div>
   </section>
 
+  <section class="card" id="treasure-navi" aria-labelledby="treasureTitle">
+    <h2 id="treasureTitle">FFBE에 나침반 기능 탑재!</h2>
+    <p class="section-desc"><strong>우리가 원하던 그 기능, 간절히 원하던 보물 지도 나침반이 드디어 들어왔어요!</strong> 탐색·마을 화면 왼쪽 아래 <strong>금빛 날개 [길안내 지도]</strong> 버튼 하나로 보물·열쇠 상자와 채집 위치를 실제 지도 그림 위에 보여 주고, 화살표와 남은 칸 수로 길을 알려 줘요. 목표를 고르면 바닥에 반짝이는 <strong>실시간 길안내</strong> 선이 가는 길을 그려 줘요. 아래 실기 사진은 누르면 크게 볼 수 있어요.</p>
+
+    <h3 class="sub-h">3단계면 끝! 따라 해 보세요</h3>
+    <ol class="treasure-steps">
+      <li>
+        <h4><span class="step-num" aria-hidden="true">1</span>버튼을 누르고, 원하는 자리로 옮기기</h4>
+        <p>탐색·마을 화면 왼쪽 아래 <strong>금빛 날개 [길안내 지도]</strong> 버튼을 누르면 지도 창이 열려요. 지도 위 탭에서 <strong>상자·채집·시설·출구·퀘스트·숨은길</strong>을 골라 볼 수 있고, <strong>[지역 바꾸기]</strong>에서 지역 이름을 검색하면 다른 지역 지도로 바꿀 수 있어요.</p>
+        <p>화면의 반투명 안내 바는 손가락으로 끌어서 옮기고, <strong>[크기 1·2·3]</strong> 버튼으로 크기를 바꾸며, <strong>[– 접기]</strong>로 작게 접을 수 있어요. 옮긴 자리와 크기는 저절로 저장돼요.</p>
+      </li>
+      <li>
+        <h4><span class="step-num" aria-hidden="true">2</span>목표 고르기 — [가장 가까운 미획득] 한 번이면 끝</h4>
+        <p>지도 핀이나 목록에서 상자를 누르면 그 상자가 목표가 돼요. 목록을 누르면 지도 창이 닫히고 바로 안내를 시작해요. 뭘 고를지 모르겠으면 <strong>[가장 가까운 미획득]</strong>을 한 번 누르세요. 지금 서 있는 자리에서 가장 가까운 곳을 골라 줘요.</p>
+      </li>
+      <li>
+        <h4><span class="step-num" aria-hidden="true">3</span>화살표 따라가기 — 도착하면 자동으로 다음 목표</h4>
+        <p>안내 바의 화살표와 남은 칸 수를 따라가면, 바닥에 반짝이는 <strong>실시간 길안내</strong> 선이 벽을 돌아가는 길을 그려 줘요. 2칸 안에 닿으면 <strong>「도착했어요!」</strong>가 뜨고, 게임에서 상자를 열면 지도 목록도 회색 <strong>✓</strong>로 바뀌어요. 2.2초 뒤 같은 구역의 다음 가까운 곳으로 저절로 넘어가요.</p>
+      </li>
+    </ol>
+
+    <h3 class="sub-h">실제 폰 화면으로 보기 — 갤럭시 S23 울트라 · 최신 리뉴얼판</h3>
+    <div class="shot-grid shot-grid-two" role="group" aria-label="실제 폰 화면 2장 — 길안내 지도 창과 실시간 길안내 (누르면 크게 보기)">
+      <figure class="shot">
+        <button type="button" class="shot-btn" data-shot="0" aria-label="길안내 지도 창 크게 보기">
+          <img src="assets/guide/treasure_01_map.webp" width="480" height="855" loading="lazy" decoding="async" alt="공업도시 딜마기아 길안내 지도 창 — 번호 핀, 상자·채집·시설·출구·퀘스트·숨은길 탭, 보물·채집 목록, 가장 가까운 미획득 버튼">
+        </button>
+        <figcaption>① 길안내 지도 창 — 번호 핀·목록·내 위치</figcaption>
+      </figure>
+      <figure class="shot">
+        <button type="button" class="shot-btn" data-shot="1" aria-label="실시간 길안내 선과 유리 안내 바 크게 보기">
+          <img src="assets/guide/treasure_02_line.webp" width="480" height="855" loading="lazy" decoding="async" alt="바닥에 반짝이는 노란 실시간 길안내 선과 반투명 유리 안내 바 — 실제 아이템 도트, 남은 칸 수, 크기 2 버튼, 접기 버튼">
+        </button>
+        <figcaption>② 실시간 길안내 — 바닥에 반짝이는 길 + 유리 안내 바</figcaption>
+      </figure>
+    </div>
+    <div class="shot-grid shot-grid-wide" role="group" aria-label="가까이서 본 모습 2장 — 금빛 날개 버튼과 68% 유리 안내 바 (누르면 크게 보기)">
+      <figure class="shot shot-wide">
+        <button type="button" class="shot-btn shot-btn-wide" data-shot="2" aria-label="금빛 날개 길안내 지도 버튼 크게 보기">
+          <img src="assets/guide/treasure_03_button.webp" width="596" height="256" loading="lazy" decoding="async" alt="마을 메뉴 위의 금빛 날개 길안내 지도 버튼 — 옆에 지도 조정, 메뉴 버튼">
+        </button>
+        <figcaption>③ 가까이 — 마을 메뉴 위 금빛 날개 [길안내 지도] 버튼</figcaption>
+      </figure>
+      <figure class="shot shot-wide">
+        <button type="button" class="shot-btn shot-btn-wide" data-shot="3" aria-label="68% 반투명 유리 안내 바 크게 보기">
+          <img src="assets/guide/treasure_04_bar.webp" width="596" height="235" loading="lazy" decoding="async" alt="68% 반투명 유리 안내 바 — 실제 아이템 도트, 남은 칸 수, 크기 2 버튼, 접기 버튼">
+        </button>
+        <figcaption>④ 가까이 — 68% 유리 안내 바 · 실제 아이템 도트 · [크기 2] · [– 접기]</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="sub-h">알아두면 좋은 점</h3>
+    <ul class="tips">
+      <li>화살표와 남은 칸 수는 <strong>직선 기준</strong>이에요. 벽·다리는 게임 화면을 보며 돌아가세요. 다른 구역 상자는 화살표 대신 <strong>「3구역으로 이동하세요」</strong>처럼 어느 구역으로 가야 하는지 알려 줘요.</li>
+      <li><strong>채집(별표 ★)</strong>은 게임이 자동으로 알려 주지 않아요. 목록 오른쪽 ○을 직접 눌러 체크해요. 상자는 게임에서 열면 저절로 회색 <strong>✓</strong> 처리돼요.</li>
+      <li><strong>앱을 완전히 끄면</strong> 골라 둔 목표는 풀려요. 다시 열고 <strong>[가장 가까운 미획득]</strong>을 한 번 누르면 돼요.</li>
+    </ul>
+
+    <h3 class="sub-h">자주 묻는 질문</h3>
+
+    <details>
+      <summary>Q1. 채집 별표(★)도 자동으로 체크되나요?</summary>
+      <div class="faq-body">
+        <p>아니요. <strong>상자(보물)는 게임에서 열면 자동으로 회색 ✓ 처리</strong>되지만, <strong>채집 ★은 직접 눌러 체크</strong>해요. 게임이 안전하게 알려 주는 방법이 없어서 목록 오른쪽 ○을 손으로 눌러 주셔야 해요.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Q2. 다른 구역 상자를 골랐는데 화살표가 안 나와요.</summary>
+      <div class="faq-body">
+        <p>가짜 화살표를 보여 주지 않고 <strong>「3구역으로 이동하세요」</strong>처럼 어느 구역으로 가야 하는지 알려 줘요. 그 구역에 걸어 들어가면 그때부터 화살표가 나와요. 다른 지역이면 지역 이름으로 이동하라고 알려 줘요.</p>
+        <p>화살표와 남은 칸 수는 <strong>직선 기준</strong>이라, 벽·다리는 게임 화면을 보며 돌아가야 해요.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Q3. 버튼이나 안내 바가 게임 화면을 가려요!</summary>
+      <div class="faq-body">
+        <p><strong>안내 바</strong>는 손가락으로 끌어서 원하는 자리로 옮기고, <strong>[크기 1·2·3]</strong> 버튼으로 크기를 바꾸고, <strong>[– 접기]</strong>로 작게 접을 수 있어요. 옮긴 자리와 크기는 자동으로 저장돼요.</p>
+        <p>아예 숨기고 싶으면 게임 <strong>[메뉴] → [플레이 설정] → ② 화면·소리</strong> 탭에서 <strong>「길안내 지도 버튼 표시」</strong>와 <strong>「실시간 길안내」</strong> 스위치를 끄면 돼요. (처음에는 둘 다 켜져 있어요)</p>
+        <p>안내 바가 이상한 자리로 갔거나 크기가 어긋났다면, 같은 <strong>② 화면·소리</strong> 탭 맨 아래 <strong>[안내 바 위치·크기 원래대로]</strong>를 누르면 처음 자리와 크기로 돌아와요.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Q4. 지도가 없는 지역도 있나요?</summary>
+      <div class="faq-body">
+        <p>네. 전체 214곳 중 <strong>208곳</strong>은 실제 지도 그림 위에 번호 핀을 보여 줘요. 나머지 <strong>6곳</strong>은 가짜 핀 없이 보상 목록만 정직하게 보여 줘요.</p>
+        <p><strong>[지역 바꾸기]</strong>에서 <strong>「지도 있음」</strong> 표시로 확인할 수 있어요.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Q5. 자동으로 상자를 줍거나 탐험 보상을 받는 기능도 있나요?</summary>
+      <div class="faq-body">
+        <p>네. 게임 <strong>[메뉴] → [플레이 설정] → ⑤ 실험실</strong> 탭에 시험 기능 3가지(<strong>자동 보물 줍기 · 탐험 [모두 받기] · 탐험 [모두 출발]</strong>)가 따로 모여 있어요. <strong>처음에는 모두 꺼져 있고</strong>, 원하실 때만 직접 켜면 돼요.</p>
+        <p>자세한 설명은 <a href="#lab">⑤ 실험실 안내</a>에서 볼 수 있어요.</p>
+      </div>
+    </details>
+
+    <p class="link-row"><a href="https://cafe.naver.com/flatblack1" target="_blank" rel="noopener">길안내 지도에서 막히는 곳은 공식 팬카페에서 함께 풀어요</a></p>
+  </section>
+
+  <section class="card" id="lab" aria-labelledby="labTitle">
+    <h2 id="labTitle">⑤ 실험실 — 원하실 때만 켜서 쓰는 시험 기능</h2>
+    <p class="section-desc">플레이 설정 맨 오른쪽 <strong>⑤ 실험실</strong> 탭에는 화면을 대신 눌러 주는 시험 기능 3가지가 따로 모여 있어요. <strong>3가지 모두 처음에는 꺼져 있고</strong>, 원하실 때만 직접 켜 주세요. <strong>ON/OFF 스위치만 바꾸는 것으로는 게임과 세이브에 영향이 없어요.</strong></p>
+
+    <h3 class="sub-h">⑤ 실험실에 모여 있는 시험 기능 3가지</h3>
+    <ol class="treasure-steps">
+      <li>
+        <h4><span class="step-num" aria-hidden="true">1</span>자동 보물 줍기 (실험)</h4>
+        <p>켜면 마을·탐색 화면에 <strong>[자동 줍기]</strong> 버튼이 생겨요. 누르면 같은 구역의 일반 상자만 하나씩 걸어가서 열어요. 열쇠 상자와 다른 구역 상자는 열지 않아요. 화면을 만지거나 전투·대화가 시작되면 바로 멈춰요.</p>
+      </li>
+      <li>
+        <h4><span class="step-num" aria-hidden="true">2</span>탐험 [모두 받기] (실험)</h4>
+        <p>켜면 탐험 화면에 <strong>[모두 받기]</strong> 버튼이 생겨요. 누르면 끝난 탐험부터 차례로 보상을 모두 받아요. 보상 화면에서는 <strong>[다음]</strong> 버튼을 대신 누르고, 화면을 만지거나 예상치 못한 창이 뜨면 바로 멈춰요.</p>
+      </li>
+      <li>
+        <h4><span class="step-num" aria-hidden="true">3</span>탐험 [모두 출발] (실험)</h4>
+        <p>켜면 탐험 화면에 <strong>[모두 출발]</strong> 버튼이 생겨요. 누르면 <strong>[신규]</strong> 목록의 맨 위 후보부터 최대 3건까지 유닛을 자동으로 골라 출발해요. 드는 것은 <strong>길뿐</strong>이고, 라피스·성공률 상승 아이템·초기화는 절대 건드리지 않아요. 길이 모자라거나 자리가 꽉 찼거나 화면을 만지면 바로 멈춰요.</p>
+      </li>
+    </ol>
+
+    <h3 class="sub-h">실제 폰 화면으로 보기 — ⑤ 실험실 탭</h3>
+    <div class="shot-grid shot-grid-two" role="group" aria-label="실험실 설정 화면 실제 폰 화면 2장 — 누르면 크게 보기">
+      <figure class="shot">
+        <button type="button" class="shot-btn" data-shot="4" aria-label="⑤ 실험실 탭과 자동 보물 줍기 화면 크게 보기">
+          <img src="assets/guide/lab_01_lab_tab.webp" width="480" height="661" loading="lazy" decoding="async" alt="플레이 설정 ⑤ 실험실 탭 — 실험실 안내 카드와 자동 보물 줍기 (실험) 카드, 켜짐 스위치">
+        </button>
+        <figcaption>⑤ 실험실 탭 — 자동 보물 줍기 (사진은 켜 본 모습 · 처음엔 꺼짐)</figcaption>
+      </figure>
+      <figure class="shot">
+        <button type="button" class="shot-btn" data-shot="5" aria-label="탐험 모두 출발 카드와 안내 문구 크게 보기">
+          <img src="assets/guide/lab_02_lab_more.webp" width="480" height="424" loading="lazy" decoding="async" alt="⑤ 실험실 탭 아래쪽 — 탐험 [모두 출발] (실험) 카드와 모두 기본 꺼짐 안내 문구">
+        </button>
+        <figcaption>⑤ 실험실 아래 — 탐험 [모두 출발] (사진은 켜 본 모습)</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="sub-h">어디서 켜고 끄나요?</h3>
+    <ol class="steps">
+      <li>게임 <strong>[메뉴] → [플레이 설정] → 맨 오른쪽 ⑤ 실험실</strong> 탭 → 원하는 기능 옆 스위치를 켜고 <strong>[저장]</strong>을 누르면 바로 적용돼요. (게임 다시 시작 필요 없음)</li>
+      <li>같은 화면의 <strong>② 화면·소리</strong> 탭에는 길안내 지도 관련 설정이 모여 있어요 — <strong>「길안내 지도 버튼 표시」</strong>, <strong>「실시간 길안내」</strong>, 맨 아래 <strong>[안내 바 위치·크기 원래대로]</strong>.</li>
+      <li>스위치를 껐다 켜는 것만으로는 게임과 세이브에 영향이 없어요. 켜 둔 채로 작동 중에 화면을 만지면 바로 멈춰요.</li>
+    </ol>
+
+    <p class="link-row"><a href="https://cafe.naver.com/flatblack1" target="_blank" rel="noopener">실험실 기능에서 막히는 곳은 공식 팬카페에서 함께 풀어요</a></p>
+  </section>
+
   <section class="card" id="upgrade-launcher" aria-labelledby="launcherTitle">
-    <h2 id="launcherTitle">「버전업 런처」 안내</h2>
+    <h2 id="launcherTitle">「리뉴얼판」 안내</h2>
     <p class="section-desc">용량이 걱정될 때 쓰는 방법이에요. 내용은 일반 설치와 똑같고, 겹쳐 있던 옛날 파일 약 20 GB를 덜어낸 것뿐이에요. 맛보기나 축소판이 아니에요.</p>
 
     <div class="compare">
@@ -122,7 +279,7 @@
         <p class="compare-note">처음 설치하는 분께 기본으로 안내하는 방법이에요.</p>
       </div>
       <div class="compare-card compare-best">
-        <h3>「버전업 런처」</h3>
+        <h3>「리뉴얼판」</h3>
         <ul>
           <li>영상 빼고 <strong>12.9 GB</strong></li>
           <li>영상 217편까지 <strong>16.65 GB</strong></li>
@@ -136,9 +293,9 @@
     <ol class="steps">
       <li>맨 위 <strong>[최신 앱 내려받기]</strong>로 최신 앱을 설치해요.</li>
       <li>런처에서 <strong>「가볍게 설치」</strong>를 고르면 영상만 빼고 12.9 GB로 받아요. 영상 217편까지 다 받으려면 영상 포함(16.65 GB)을 고르세요.</li>
-      <li>이미 쓰고 계신 분은 그대로 쓰시면 돼요. 용량을 아끼고 싶으면 <strong>세이브 백업 → 새로 설치 → 세이브 복구</strong> 순서면 돼요.</li>
+      <li>이미 쓰고 계신 분은 그대로 쓰시면 돼요. 용량을 아끼려고 새로 옮기실 때는 <strong>“기존 세이브를 먼저 백업해 주세요. 새 버전에서 진행 상황을 확인한 뒤 이전 버전을 정리해 주세요.”</strong> 꼭 기억해 주세요. (세이브 백업 → 새로 설치 → 세이브 복구 → 유닛·장비·라피스 확인)</li>
     </ol>
-    <p class="link-row"><a href="https://cafe.naver.com/flatblack1" target="_blank" rel="noopener">「버전업 런처」 자세한 안내는 공식 팬카페에서 확인하세요</a></p>
+    <p class="link-row"><a href="https://cafe.naver.com/flatblack1" target="_blank" rel="noopener">「리뉴얼판」 자세한 안내는 공식 팬카페에서 확인하세요</a></p>
   </section>
 
   <section class="card" id="faq" aria-labelledby="faqTitle">
@@ -163,8 +320,8 @@
     <details>
       <summary>Q3. 용량이 부족한데 방법이 있나요?</summary>
       <div class="faq-body">
-        <p>네. 「버전업 런처」의 <strong>「가볍게 설치」</strong>를 고르면 영상만 빼고 12.9 GB로 받아요. 영상 217편까지 다 넣어도 16.65 GB예요. 기존 36.3 GB와 내용은 똑같아요.</p>
-        <p>이미 쓰고 계신 분은 <strong>세이브 백업 → 새로 설치 → 세이브 복구</strong> 순서면 돼요.</p>
+        <p>네. 「리뉴얼판」의 <strong>「가볍게 설치」</strong>를 고르면 영상만 빼고 12.9 GB로 받아요. 영상 217편까지 다 넣어도 16.65 GB예요. 기존 36.3 GB와 내용은 똑같아요.</p>
+        <p>이미 쓰고 계신 분은 <strong>기존 세이브를 먼저 백업해 주세요. 새 버전에서 진행 상황을 확인한 뒤 이전 버전을 정리해 주세요.</strong></p>
       </div>
     </details>
 
@@ -221,12 +378,13 @@
   <p>이 페이지는 무료 웹 공간에서 운영됩니다.</p>
   <p><a href="https://cafe.naver.com/flatblack1" target="_blank" rel="noopener">공식 팬카페 바로가기</a></p>
   <p class="footer-small">이 페이지의 최신 정식판과 최신 소식은 공개된 배포 정보와 공지를 바탕으로 자동으로 바뀝니다.</p>
+  <p class="footer-note">우리의 그 시절을 기억하기 위해서 다듬었습니다.</p>
   <p><a href="#top">맨 위로 가기 ↑</a></p>
 </footer>
 
 <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="사용설명서 크게 보기">
   <div class="lightbox-bar">
-    <span id="lightboxCounter">1 / 14 쪽</span>
+    <span id="lightboxCounter">1 / 15 쪽</span>
     <button type="button" id="lightboxClose" class="lb-btn">닫기 ✕</button>
   </div>
   <div class="lightbox-scroll" id="lightboxScroll">
@@ -235,6 +393,21 @@
   <div class="lightbox-nav">
     <button type="button" id="lightboxPrev" class="lb-btn">← 이전 쪽</button>
     <button type="button" id="lightboxNext" class="lb-btn">다음 쪽 →</button>
+  </div>
+</div>
+
+<div class="lightbox" id="photoLightbox" hidden role="dialog" aria-modal="true" aria-label="실제 폰 화면 크게 보기">
+  <div class="lightbox-bar">
+    <span id="photoCounter">1 / 6 장</span>
+    <button type="button" id="photoClose" class="lb-btn">닫기 ✕</button>
+  </div>
+  <div class="lightbox-scroll" id="photoScroll">
+    <img id="photoImage" src="assets/guide/treasure_01_map.webp" width="480" height="855" alt="실제 폰 화면 크게 보기">
+  </div>
+  <p class="photo-caption" id="photoCaption">① 길안내 지도 창 — 번호 핀·목록·내 위치</p>
+  <div class="lightbox-nav">
+    <button type="button" id="photoPrev" class="lb-btn">← 이전 화면</button>
+    <button type="button" id="photoNext" class="lb-btn">다음 화면 →</button>
   </div>
 </div>
 

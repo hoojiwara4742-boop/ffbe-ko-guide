@@ -202,6 +202,9 @@ h3 {
   .quick-buttons {
     grid-template-columns: 1fr 1fr;
   }
+  .quick-buttons .btn:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }
 
 .btn {
@@ -618,14 +621,14 @@ main.wrap {
 
 .page-numbers {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 8px;
   margin-top: 12px;
 }
 
 @media (min-width: 640px) {
   .page-numbers {
-    grid-template-columns: repeat(14, 1fr);
+    grid-template-columns: repeat(15, 1fr);
   }
 }
 
@@ -699,7 +702,7 @@ main.wrap {
   text-align: center;
 }
 
-/* ───── 버전업 런처 안내 ───── */
+/* ───── 리뉴얼판 안내 ───── */
 
 .compare {
   display: grid;
@@ -770,6 +773,153 @@ main.wrap {
 .link-row {
   margin: 16px 0 0;
   font-size: 17.5px;
+}
+
+/* ───── 길안내 지도 나침반 사용법 · ⑤ 실험실 ───── */
+
+.treasure-steps {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.treasure-steps li {
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card-deep);
+}
+
+.treasure-steps h4 {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 6px;
+  color: var(--text);
+  font-size: clamp(19px, 3.2vw, 22px);
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.step-num {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--link);
+  color: var(--primary-text);
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.treasure-steps p {
+  margin: 0;
+  color: var(--text);
+  font-size: 18px;
+  line-height: 1.75;
+}
+
+.treasure-steps strong {
+  color: var(--gold);
+  font-weight: 800;
+}
+
+.shot-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin: 16px 0 4px;
+}
+
+/* 실기 사진은 2장씩 나란히 (폰 세로 사진 · 가까이 확대 사진 모두) */
+@media (min-width: 620px) {
+  .shot-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.shot-btn-wide {
+  max-width: 100%;
+  background: #081b3a;
+}
+
+.shot-grid-wide {
+  margin-top: 12px;
+}
+
+.shot {
+  margin: 0;
+  padding: 10px 10px 8px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card-deep);
+  text-align: center;
+}
+
+.shot-btn {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto;
+  padding: 0;
+  border: 2px solid var(--border-strong);
+  border-radius: 12px;
+  background: #0a2146;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.shot-btn:hover {
+  border-color: var(--link);
+}
+
+.shot-btn img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.shot figcaption {
+  margin-top: 8px;
+  color: var(--sub);
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.tips {
+  margin: 10px 0 0;
+  padding-left: 24px;
+  font-size: 18px;
+}
+
+.tips li {
+  margin: 6px 0;
+}
+
+.photo-caption {
+  margin: 0;
+  padding: 10px 14px;
+  border-top: 1px solid var(--border);
+  background: var(--card-deep);
+  color: var(--gold);
+  font-size: 17.5px;
+  font-weight: 800;
+  line-height: 1.5;
+  text-align: center;
+}
+
+#photoLightbox .lightbox-scroll img {
+  width: auto;
+  max-width: 100%;
+  height: auto;
 }
 
 /* ───── 자주 묻는 질문 ───── */

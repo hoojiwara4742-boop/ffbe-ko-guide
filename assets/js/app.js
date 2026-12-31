@@ -1,5 +1,5 @@
 /* FFBE 글로벌 오프라인 한글판 — 큰 글씨 안내 사이트
-   최신 정식판 내려받기 · 최신 소식 · 사용설명서 14장 보기 */
+   최신 정식판 내려받기 · 최신 소식 · 사용설명서 15장 보기 · 길안내 지도 · 실험실 실제 폰 화면 6장 보기 */
 
 (function () {
   "use strict";
@@ -17,8 +17,8 @@
   var MANUAL_BASE = "assets/manual/";
   var PAGES = [
     { n: 1, w: 1080, h: 871, title: "시작과 세 가지 약속" },
-    { n: 2, w: 1080, h: 1440, title: "처음 설치하는 법 — 설치 파일 받기" },
-    { n: 3, w: 1080, h: 1150, title: "처음 설치하는 법 — 런처와 게임 시작" },
+    { n: 2, w: 1080, h: 1507, title: "처음 설치하는 법 — 설치 파일 받기" },
+    { n: 3, w: 1080, h: 1052, title: "처음 설치하는 법 — 런처와 게임 시작" },
     { n: 4, w: 1080, h: 1085, title: "PC에서 즐기기 (LD플레이어 14)" },
     { n: 5, w: 1080, h: 1292, title: "핵심 편의 기능 — 전투 중 OD 바꾸기" },
     { n: 6, w: 1080, h: 1140, title: "핵심 편의 기능 — 2번째 OD 미리 고르기" },
@@ -29,7 +29,8 @@
     { n: 11, w: 1080, h: 1225, title: "편리해진 것들 — 장비 세팅 · 자동 업데이트" },
     { n: 12, w: 1080, h: 1489, title: "자주 묻는 질문 (1)" },
     { n: 13, w: 1080, h: 886, title: "자주 묻는 질문 (2)" },
-    { n: 14, w: 1080, h: 1511, title: "오류 제보 · 마무리 · 준비 중인 이야기" }
+    { n: 14, w: 1080, h: 1502, title: "오류 제보 · 마무리 · 준비 중인 이야기" },
+    { n: 15, w: 1080, h: 1730, title: "길안내 지도 나침반 — 따라가면 상자를 찾아요" }
   ];
   var TOTAL = PAGES.length;
   var pad2 = function (num) {
@@ -411,7 +412,7 @@
       });
   }
 
-  /* ───── 3. 사용설명서 14장 ───── */
+  /* ───── 3. 사용설명서 15장 ───── */
 
   var currentPage = 0;
   var viewAllOn = false;
@@ -678,12 +679,162 @@
     });
   }
 
+  /* ───── 5. 길안내 지도 · ⑤ 실험실 실제 폰 화면 6장 크게 보기 ───── */
+
+  var TREASURE_SHOTS = [
+    {
+      src: "assets/guide/treasure_01_map.webp",
+      w: 480,
+      h: 855,
+      caption: "① 길안내 지도 창 — 번호 핀·목록·내 위치",
+      alt: "공업도시 딜마기아 길안내 지도 창 — 번호 핀, 상자·채집·시설·출구·퀘스트·숨은길 탭, 보물·채집 목록, 가장 가까운 미획득 버튼"
+    },
+    {
+      src: "assets/guide/treasure_02_line.webp",
+      w: 480,
+      h: 855,
+      caption: "② 실시간 길안내 — 바닥에 반짝이는 길 + 유리 안내 바",
+      alt: "바닥에 반짝이는 노란 실시간 길안내 선과 반투명 유리 안내 바 — 실제 아이템 도트, 남은 칸 수, 크기 2 버튼, 접기 버튼"
+    },
+    {
+      src: "assets/guide/treasure_03_button.webp",
+      w: 596,
+      h: 256,
+      caption: "③ 가까이 — 마을 메뉴 위 금빛 날개 [길안내 지도] 버튼",
+      alt: "마을 메뉴 위의 금빛 날개 길안내 지도 버튼 — 옆에 지도 조정, 메뉴 버튼"
+    },
+    {
+      src: "assets/guide/treasure_04_bar.webp",
+      w: 596,
+      h: 235,
+      caption: "④ 가까이 — 68% 유리 안내 바 · 실제 아이템 도트 · [크기 2] · [– 접기]",
+      alt: "68% 반투명 유리 안내 바 — 실제 아이템 도트, 남은 칸 수, 크기 2 버튼, 접기 버튼"
+    },
+    {
+      src: "assets/guide/lab_01_lab_tab.webp",
+      w: 480,
+      h: 661,
+      caption: "⑤ 실험실 탭 — 자동 보물 줍기 (사진은 켜 본 모습 · 처음엔 꺼짐)",
+      alt: "플레이 설정 ⑤ 실험실 탭 — 실험실 안내 카드와 자동 보물 줍기 (실험) 카드, 켜짐 스위치"
+    },
+    {
+      src: "assets/guide/lab_02_lab_more.webp",
+      w: 480,
+      h: 424,
+      caption: "⑤ 실험실 아래 — 탐험 [모두 출발] (사진은 켜 본 모습)",
+      alt: "⑤ 실험실 탭 아래쪽 — 탐험 [모두 출발] (실험) 카드와 모두 기본 꺼짐 안내 문구"
+    }
+  ];
+  var photoIndex = 0;
+  var photoLastTrigger = null;
+
+  function updatePhotoLightbox() {
+    var shot = TREASURE_SHOTS[photoIndex];
+    var img = $("photoImage");
+    var counter = $("photoCounter");
+    var caption = $("photoCaption");
+    var prevBtn = $("photoPrev");
+    var nextBtn = $("photoNext");
+    if (!shot || !img) return;
+    img.src = shot.src;
+    img.width = shot.w;
+    img.height = shot.h;
+    img.alt = shot.alt + " (크게 보기)";
+    if (counter) counter.textContent = (photoIndex + 1) + " / " + TREASURE_SHOTS.length + " 장";
+    if (caption) caption.textContent = shot.caption;
+    if (prevBtn) prevBtn.disabled = photoIndex === 0;
+    if (nextBtn) nextBtn.disabled = photoIndex === TREASURE_SHOTS.length - 1;
+  }
+
+  function openPhotoLightbox(index, trigger) {
+    var box = $("photoLightbox");
+    var scrollBox = $("photoScroll");
+    if (!box) return;
+    photoLastTrigger = trigger || document.activeElement;
+    photoIndex = Math.max(0, Math.min(TREASURE_SHOTS.length - 1, index));
+    updatePhotoLightbox();
+    box.hidden = false;
+    document.body.classList.add("no-scroll");
+    if (scrollBox) {
+      scrollBox.scrollTop = 0;
+      scrollBox.scrollLeft = 0;
+    }
+    var closeBtn = $("photoClose");
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closePhotoLightbox() {
+    var box = $("photoLightbox");
+    if (!box || box.hidden) return;
+    box.hidden = true;
+    document.body.classList.remove("no-scroll");
+    if (photoLastTrigger && typeof photoLastTrigger.focus === "function") {
+      photoLastTrigger.focus();
+    }
+    photoLastTrigger = null;
+  }
+
+  function photoLightboxStep(delta) {
+    var next = Math.max(0, Math.min(TREASURE_SHOTS.length - 1, photoIndex + delta));
+    if (next === photoIndex) return;
+    photoIndex = next;
+    updatePhotoLightbox();
+    var scrollBox = $("photoScroll");
+    if (scrollBox) {
+      scrollBox.scrollTop = 0;
+      scrollBox.scrollLeft = 0;
+    }
+  }
+
+  function initPhotos() {
+    var buttons = document.querySelectorAll(".shot-btn");
+    if (!buttons.length) return;
+    for (var i = 0; i < buttons.length; i++) {
+      (function (btn) {
+        btn.addEventListener("click", function () {
+          var idx = parseInt(btn.getAttribute("data-shot"), 10);
+          if (isNaN(idx)) idx = 0;
+          openPhotoLightbox(idx, btn);
+        });
+      })(buttons[i]);
+    }
+    var closeBtn = $("photoClose");
+    var prevBtn = $("photoPrev");
+    var nextBtn = $("photoNext");
+    var box = $("photoLightbox");
+    if (closeBtn) closeBtn.addEventListener("click", closePhotoLightbox);
+    if (prevBtn) prevBtn.addEventListener("click", function () { photoLightboxStep(-1); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { photoLightboxStep(1); });
+    if (box) {
+      box.addEventListener("click", function (event) {
+        if (event.target === box || event.target === $("photoScroll")) {
+          closePhotoLightbox();
+        }
+      });
+    }
+    document.addEventListener("keydown", function (event) {
+      var photoBox = $("photoLightbox");
+      if (!photoBox || photoBox.hidden) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closePhotoLightbox();
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        photoLightboxStep(-1);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        photoLightboxStep(1);
+      }
+    });
+  }
+
   /* ───── 시작 ───── */
 
   function init() {
     initRelease();
     initNotices();
     initManual();
+    initPhotos();
   }
 
   if (document.readyState === "loading") {
