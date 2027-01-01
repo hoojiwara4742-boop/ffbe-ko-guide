@@ -369,6 +369,28 @@ main.wrap {
   margin: 6px 0;
 }
 
+/* ───── 새해 업데이트 한눈에 ───── */
+
+.update-box {
+  margin-top: 16px;
+  padding: 14px 18px;
+  border: 1px solid var(--gold);
+  border-left: 6px solid var(--gold);
+  border-radius: 14px;
+  background: var(--card-deep);
+  font-size: 18px;
+  line-height: 1.75;
+}
+
+.update-box p {
+  margin: 6px 0;
+}
+
+.update-box strong {
+  color: var(--gold);
+  font-weight: 800;
+}
+
 /* ───── 최신 업데이트 소식 ───── */
 
 .news-list {
