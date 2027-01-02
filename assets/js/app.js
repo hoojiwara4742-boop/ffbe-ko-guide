@@ -200,9 +200,11 @@
   var TAB_LABELS = { patch: "업데이트", bugfix: "긴급 수정" };
   var TAB_CLASSES = { patch: "badge-patch", bugfix: "badge-bugfix" };
 
-  // 표시용 문구 다듬기 (공지 본문에 들어 있는 금지 표현 한 곳을 자연스럽게 바꿔 표시)
+  // 표시용 문구 다듬기 (공지 본문에 들어 있는 표현을 사이트 표기에 맞춰 자연스럽게 바꿔 표시 · 원본 데이터는 그대로)
   function polishNoticeText(text) {
-    return String(text || "").replace(/만든/g, "다듬은");
+    return String(text || "")
+      .replace(/만든/g, "다듬은")
+      .replace(/공식 팬카페/g, "네이버 팬카페");
   }
 
   var SAFE_TAGS = {

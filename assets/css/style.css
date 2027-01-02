@@ -1,22 +1,43 @@
-/* FFBE 글로벌 오프라인 한글판 — 큰 글씨 안내 사이트
-   클래식 FFBE 어두운 남색 톤 · 큰 글씨 · 외부 글꼴/추적기 없음 */
+/* FFBE 글로벌 오프라인 한글판 — 큰 글씨 안내 사이트 (라이트 표준 디자인 · 2027-01-02 시안)
+   런처 홈 화면 + v143.3.0 카페 요약 카드와 한 브랜드:
+   밝은 화이트 · 아이스 블루 바탕(#F6F8FB ~ #FFFFFF) + 딥 사파이어 블루 포인트(#1E5BA8)
+   · 외부 글꼴/추적기 없음 · 4050 큰 글씨(본문 18px) · OS 다크 모드에서도 라이트 표준 유지 */
 
 :root {
-  --bg: #05142c;
-  --card: #081b3a;
-  --card-deep: #061631;
-  --border: #2f64a8;
-  --border-strong: #4b8ad6;
-  --text: #f4f8ff;
-  --sub: #cfe0f7;
-  --muted: #b3c9ea;
-  --gold: #ffe084;
-  --link: #65d9f5;
-  --link-hover: #a5ecff;
-  --primary-bg: #65d9f5;
-  --primary-text: #05142c;
-  --radius: 18px;
-  --shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
+  color-scheme: light;
+
+  /* 바탕 · 카드 */
+  --bg: #f6f8fb;
+  --card: #ffffff;
+  --card-soft: #f6f8fb;
+
+  /* 포인트 블루 (런처 게임 시작 / START · v143.3.0 뱃지 컬러) */
+  --point: #1e5ba8;
+  --point-strong: #174a8a;
+  --point-tint: #eef4fc;
+  --point-tint-2: #e3eefb;
+
+  /* 테두리 · 선 */
+  --border: #cbd5e1;
+  --border-soft: #e2e8f0;
+  --border-tint: #c7d8ef;
+
+  /* 글자 잉크 */
+  --text: #182230;
+  --body: #3b4859;
+  --muted: #64748b;
+  --muted-deep: #50647d;
+
+  /* 안내 상자 */
+  --warn-bg: #fffbf0;
+  --warn-border: #c7a44a;
+  --danger-bg: #fdedeb;
+  --danger-border: #e7b4ae;
+  --danger-text: #a62a1e;
+
+  --radius: 16px;
+  --shadow-card: 0 1px 2px rgba(24, 34, 48, 0.04), 0 8px 22px rgba(24, 34, 48, 0.05);
+  --shadow-btn: 0 1px 2px rgba(24, 34, 48, 0.05), 0 4px 12px rgba(24, 34, 48, 0.04);
   --font: "Pretendard", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo",
     "NanumGothic", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
@@ -39,13 +60,14 @@ html {
 body {
   margin: 0;
   background-color: var(--bg);
-  background-image: radial-gradient(
-      1100px 520px at 50% -120px,
-      #0b2a5a 0%,
-      rgba(11, 42, 90, 0) 72%
-    );
+  /* 위쪽에서만 은은하게 녹아드는 아이스 블루 (4050 눈 피로 최소) */
+  background-image: linear-gradient(
+    180deg,
+    #e6f0fb 0%,
+    rgba(230, 240, 251, 0) 520px
+  );
   background-repeat: no-repeat;
-  color: var(--text);
+  color: var(--body);
   font-family: var(--font);
   font-size: 18px;
   line-height: 1.75;
@@ -62,7 +84,7 @@ img {
 }
 
 a {
-  color: var(--link);
+  color: var(--point);
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -70,17 +92,22 @@ a {
 }
 
 a:hover {
-  color: var(--link-hover);
+  color: var(--point-strong);
+}
+
+strong {
+  color: var(--text);
 }
 
 :focus-visible {
-  outline: 3px solid var(--gold);
+  outline: 3px solid var(--point);
   outline-offset: 3px;
 }
 
 h1,
 h2,
-h3 {
+h3,
+h4 {
   word-break: keep-all;
 }
 
@@ -88,54 +115,121 @@ h3 {
   width: 100%;
   max-width: 960px;
   margin: 0 auto;
-  padding: 0 18px;
+  padding: 0 16px;
 }
 
-/* ───── 상단 머리말 ───── */
+/* ───── 상단 머리말 (런처 홈 · 카페 카드와 같은 표준) ───── */
 
 .hero {
-  padding: 38px 0 10px;
+  padding: 26px 0 8px;
   text-align: center;
 }
 
+/* v143.3.0 뱃지와 같은 꽉 찬 파랑 알약 */
 .eyebrow {
   display: inline-block;
-  margin: 0 0 14px;
-  padding: 5px 16px;
-  border: 1px solid var(--border-strong);
+  margin: 0 0 4px;
+  padding: 6px 20px;
+  border: 0;
   border-radius: 999px;
-  background: var(--card);
-  color: var(--sub);
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1.6;
+  background: var(--point);
+  color: #ffffff;
+  font-size: 15.5px;
+  font-weight: 800;
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+}
+
+.hero-logo {
+  margin: 8px auto 0;
+  width: clamp(144px, 32vw, 176px);
+}
+
+.hero-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .hero h1 {
-  margin: 0;
-  color: var(--gold);
-  font-size: clamp(30px, 6vw, 46px);
+  margin: 2px 0 0;
+  color: var(--text);
+  font-size: clamp(30px, 7vw, 44px);
   font-weight: 800;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+  line-height: 1.24;
+  letter-spacing: -0.02em;
 }
 
 .subtitle {
-  margin: 14px 0 0;
-  color: var(--sub);
-  font-size: clamp(18px, 3.4vw, 23px);
+  margin: 10px 0 0;
+  color: var(--body);
+  font-size: clamp(17.5px, 3.4vw, 21px);
   font-weight: 700;
   line-height: 1.5;
+}
+
+.hero-note {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* 모토 3줄 — 흰 카드 + 파란 원형 번호 (카페 표준 카드와 같은 결) */
+.motto {
+  max-width: 780px;
+  margin: 18px auto 0;
+  padding: 16px 18px;
+  list-style: none;
+  text-align: left;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+}
+
+.motto li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--text);
+  font-size: clamp(17.5px, 3.1vw, 20.5px);
+  font-weight: 800;
+  line-height: 1.55;
+}
+
+.motto li + li {
+  margin-top: 12px;
+}
+
+.motto-num {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: var(--point);
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.motto-text {
+  padding-top: 1px;
 }
 
 .home-band {
   max-width: 780px;
   margin: 16px auto 0;
-  padding: 12px 18px;
-  border: 1px solid var(--gold);
+  padding: 12px 16px;
+  border: 1px solid var(--border-tint);
   border-radius: 14px;
-  background: var(--card-deep);
+  background: var(--point-tint);
   color: var(--text);
   font-size: 18px;
   font-weight: 700;
@@ -143,48 +237,16 @@ h3 {
 }
 
 .home-band strong {
-  color: var(--gold);
+  color: var(--point-strong);
   font-weight: 800;
-}
-
-.motto {
-  max-width: 780px;
-  margin: 22px auto 0;
-  padding: 18px 20px;
-  list-style: none;
-  text-align: left;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-left: 6px solid var(--gold);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-}
-
-.motto li {
-  position: relative;
-  padding-left: 30px;
-  color: var(--text);
-  font-size: clamp(18px, 3.1vw, 21px);
-  font-weight: 800;
-  line-height: 1.6;
-}
-
-.motto li + li {
-  margin-top: 8px;
-}
-
-.motto li::before {
-  content: "✦";
-  position: absolute;
-  left: 0;
-  top: 0;
-  color: var(--gold);
+  /* 「네이버 팬카페에서 함께 나눠요.」 는 한 줄로 붙여 읽기 좋게 */
+  white-space: nowrap;
 }
 
 .version-line {
-  margin: 18px 0 0;
-  color: var(--sub);
-  font-size: 18px;
+  margin: 14px 0 0;
+  color: var(--body);
+  font-size: 17px;
   font-weight: 700;
   line-height: 1.6;
 }
@@ -192,9 +254,9 @@ h3 {
 .quick-buttons {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 14px;
+  gap: 12px;
   max-width: 860px;
-  margin: 20px auto 0;
+  margin: 16px auto 0;
   text-align: left;
 }
 
@@ -208,149 +270,196 @@ h3 {
 }
 
 .btn {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 4px;
-  min-height: 88px;
-  padding: 17px 20px;
-  border: 2px solid var(--border-strong);
-  border-radius: 16px;
+  min-height: 84px;
+  padding: 15px 42px 15px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
   background: var(--card);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-btn);
+  color: inherit;
   text-decoration: none;
   transition: transform 0.12s ease, border-color 0.12s ease,
-    background-color 0.12s ease;
+    background-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+/* 오른쪽 화살표 — 눌러서 이동하는 카드라는 표시 */
+.btn::after {
+  content: "›";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-52%);
+  color: #94a3b8;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
 }
 
 .btn:hover {
   transform: translateY(-2px);
-  border-color: var(--link);
-  background: var(--card-deep);
+  border-color: var(--point);
+  background: #f7faff;
+  box-shadow: 0 4px 14px rgba(30, 91, 168, 0.14);
   color: inherit;
 }
 
+.btn:hover::after {
+  color: var(--point);
+}
+
 .btn-main {
-  color: var(--link);
-  font-size: clamp(21px, 3.4vw, 24px);
+  color: var(--point);
+  font-size: clamp(20px, 3.4vw, 23px);
   font-weight: 800;
   line-height: 1.35;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  text-decoration-thickness: 2px;
 }
 
 .btn-sub {
-  color: var(--sub);
-  font-size: 16.5px;
+  color: var(--body);
+  font-size: 16px;
   font-weight: 700;
   line-height: 1.5;
 }
 
+/* 우리의 홈(네이버 팬카페) — 연한 틴트 + 파란 테두리 */
 .btn-home {
-  border-color: #fff3c4;
-  background: var(--gold);
+  border: 2px solid var(--point);
+  background: var(--point-tint);
 }
 
 .btn-home:hover {
-  border-color: #ffffff;
-  background: #ffea9f;
-  color: inherit;
+  border-color: var(--point-strong);
+  background: var(--point-tint-2);
 }
 
 .btn-home .btn-main {
-  color: var(--primary-text);
+  color: var(--point-strong);
 }
 
 .btn-home .btn-sub {
-  color: var(--primary-text);
-  font-weight: 800;
+  color: var(--body);
+  font-weight: 700;
 }
 
+.btn-home::after {
+  color: var(--point);
+}
+
+/* 최신 앱 내려받기 — 런처 '게임 시작 / START' 와 같은 꽉 찬 파랑 */
 .btn-primary {
-  border-color: #c8f4ff;
-  background: var(--primary-bg);
+  border: 1px solid var(--point);
+  background: var(--point);
+  box-shadow: 0 2px 6px rgba(30, 91, 168, 0.25), 0 8px 18px rgba(30, 91, 168, 0.18);
 }
 
 .btn-primary:hover {
-  background: #8ae7ff;
-  border-color: #ffffff;
+  border-color: var(--point-strong);
+  background: var(--point-strong);
+  box-shadow: 0 4px 16px rgba(23, 74, 138, 0.3);
 }
 
 .btn-primary .btn-main {
-  color: var(--primary-text);
+  color: #ffffff;
 }
 
 .btn-primary .btn-sub {
-  color: var(--primary-text);
-  font-weight: 800;
+  color: #dce8fa;
+  font-weight: 700;
+}
+
+.btn-primary::after {
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .world-links {
   max-width: 860px;
   margin: 14px auto 0;
-  color: var(--sub);
-  font-size: 16.5px;
+  color: var(--body);
+  font-size: 16px;
   line-height: 1.7;
   text-align: center;
 }
 
 .world-links span[aria-hidden="true"] {
   margin: 0 4px;
-  color: var(--muted);
+  color: #94a3b8;
 }
 
 .small-note {
   max-width: 860px;
   margin: 12px auto 0;
   padding: 10px 14px;
-  border: 1px dashed var(--border-strong);
+  border: 1px dashed #94a3b8;
   border-radius: 12px;
-  color: var(--sub);
+  background: var(--card);
+  color: var(--body);
   font-size: 16px;
   line-height: 1.6;
 }
 
-/* ───── 본문 카드 ───── */
+/* ───── 본문 카드 (순백 카드 · 16px 둥근 모서리 · 얇은 회청 테두리) ───── */
 
 main.wrap {
   padding-bottom: 8px;
 }
 
 .card {
-  margin-top: 22px;
-  padding: 24px 20px;
+  margin-top: 18px;
+  padding: 22px 18px;
   scroll-margin-top: 14px;
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-card);
 }
 
 @media (min-width: 720px) {
   .card {
-    padding: 30px 30px;
+    margin-top: 22px;
+    padding: 28px 30px;
   }
 }
 
 .card h2 {
-  margin: 0 0 10px;
-  color: var(--gold);
-  font-size: clamp(24px, 4.2vw, 30px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  color: var(--text);
+  font-size: clamp(23px, 4.2vw, 29px);
   font-weight: 800;
   line-height: 1.3;
 }
 
+/* 제목 앞 짧은 파란 기둥 — 카드 표준의 파란 포인트 */
+.card h2::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 6px;
+  height: 1.02em;
+  border-radius: 3px;
+  background: var(--point);
+}
+
 .section-desc {
   margin: 0 0 14px;
-  color: var(--sub);
+  color: var(--body);
   font-size: 18.5px;
   line-height: 1.7;
 }
 
 .status-line {
   margin: 10px 0;
-  color: var(--sub);
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #f1f6fc;
+  color: var(--body);
   font-size: 16.5px;
   font-weight: 700;
   line-height: 1.6;
@@ -359,36 +468,15 @@ main.wrap {
 .fallback-box {
   margin-top: 14px;
   padding: 14px 16px;
-  border: 1px dashed var(--border-strong);
+  border: 1px dashed var(--warn-border);
   border-radius: 14px;
-  background: var(--card-deep);
+  background: var(--warn-bg);
+  color: var(--body);
   font-size: 17.5px;
 }
 
 .fallback-box p {
   margin: 6px 0;
-}
-
-/* ───── 새해 업데이트 한눈에 ───── */
-
-.update-box {
-  margin-top: 16px;
-  padding: 14px 18px;
-  border: 1px solid var(--gold);
-  border-left: 6px solid var(--gold);
-  border-radius: 14px;
-  background: var(--card-deep);
-  font-size: 18px;
-  line-height: 1.75;
-}
-
-.update-box p {
-  margin: 6px 0;
-}
-
-.update-box strong {
-  color: var(--gold);
-  font-weight: 800;
 }
 
 /* ───── 최신 업데이트 소식 ───── */
@@ -403,7 +491,7 @@ main.wrap {
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 14px;
-  background: var(--card-deep);
+  background: var(--card);
 }
 
 .notice-head {
@@ -422,7 +510,7 @@ main.wrap {
 }
 
 .notice-head:hover {
-  background: #0a2146;
+  background: #f1f6fc;
 }
 
 .notice-head:focus-visible {
@@ -433,29 +521,33 @@ main.wrap {
   display: inline-block;
   flex: 0 0 auto;
   padding: 2px 12px;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border-tint);
   border-radius: 999px;
-  background: var(--card-deep);
-  color: var(--sub);
+  background: var(--point-tint);
+  color: var(--point);
   font-size: 15px;
   font-weight: 800;
   line-height: 1.7;
   white-space: nowrap;
 }
 
+/* 업데이트 뱃지 = v143.3.0 뱃지와 같은 꽉 찬 파랑 */
 .badge-patch {
-  border-color: #2f7ac4;
-  color: #a9e9ff;
+  border-color: var(--point);
+  background: var(--point);
+  color: #ffffff;
 }
 
 .badge-bugfix {
-  border-color: #a54852;
-  color: #ffd6cc;
+  border-color: var(--danger-border);
+  background: var(--danger-bg);
+  color: var(--danger-text);
 }
 
 .badge-info {
-  border-color: #4b6fa8;
-  color: #dbe8ff;
+  border-color: var(--border-tint);
+  background: var(--point-tint);
+  color: var(--point-strong);
 }
 
 .notice-title {
@@ -478,7 +570,7 @@ main.wrap {
 }
 
 .notice-hint {
-  color: var(--sub);
+  color: var(--point);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -495,28 +587,34 @@ main.wrap {
 
 .notice-body {
   padding: 6px 18px 18px;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--border-soft);
+  color: var(--body);
   font-size: 18px;
   line-height: 1.8;
 }
 
 .notice-body h2 {
+  display: block;
   margin: 16px 0 8px;
-  color: var(--gold);
+  color: var(--text);
   font-size: 21px;
   line-height: 1.45;
 }
 
+.notice-body h2::before {
+  content: none;
+}
+
 .notice-body h3 {
   margin: 16px 0 6px;
-  color: #ffe9a8;
+  color: var(--point-strong);
   font-size: 19.5px;
   line-height: 1.5;
 }
 
 .notice-body h4 {
   margin: 14px 0 6px;
-  color: #ffe9a8;
+  color: var(--point-strong);
   font-size: 18.5px;
 }
 
@@ -537,11 +635,35 @@ main.wrap {
 .notice-warn {
   margin-top: 14px;
   padding: 10px 12px;
-  border: 1px dashed var(--border-strong);
+  border: 1px dashed var(--warn-border);
   border-radius: 10px;
-  color: var(--sub);
+  background: var(--warn-bg);
+  color: var(--body);
   font-size: 16px;
   line-height: 1.65;
+}
+
+/* ───── 새해 업데이트 한눈에 ───── */
+
+.update-box {
+  margin-top: 16px;
+  padding: 14px 18px;
+  border: 1px solid var(--border-tint);
+  border-left: 6px solid var(--point);
+  border-radius: 14px;
+  background: var(--point-tint);
+  color: var(--body);
+  font-size: 18px;
+  line-height: 1.75;
+}
+
+.update-box p {
+  margin: 6px 0;
+}
+
+.update-box strong {
+  color: var(--point-strong);
+  font-weight: 800;
 }
 
 /* ───── 사용설명서 ───── */
@@ -554,34 +676,32 @@ main.wrap {
 
 .tool-btn {
   padding: 10px 18px;
-  border: 2px solid var(--link);
+  border: 2px solid var(--point);
   border-radius: 12px;
-  background: transparent;
-  color: var(--link);
+  background: var(--card);
+  color: var(--point);
   font: inherit;
   font-size: 17.5px;
   font-weight: 800;
   line-height: 1.4;
-  text-decoration: underline;
-  text-underline-offset: 3px;
   cursor: pointer;
 }
 
 .tool-btn:hover {
-  background: var(--card-deep);
+  background: var(--point-tint);
 }
 
 .tool-btn[aria-pressed="true"] {
-  background: var(--link);
-  color: var(--primary-text);
-  text-decoration: none;
+  background: var(--point);
+  border-color: var(--point);
+  color: #ffffff;
 }
 
 .manual-page-frame {
   padding: 6px;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border);
   border-radius: 14px;
-  background: #f4f7fc;
+  background: var(--card-soft);
 }
 
 .manual-image-btn {
@@ -590,7 +710,7 @@ main.wrap {
   padding: 0;
   border: 0;
   border-radius: 10px;
-  background: #f4f7fc;
+  background: var(--card);
   cursor: zoom-in;
 }
 
@@ -603,7 +723,7 @@ main.wrap {
 
 .manual-counter {
   margin: 10px 0 0;
-  color: var(--sub);
+  color: var(--body);
   font-size: 17.5px;
   font-weight: 800;
   text-align: center;
@@ -617,27 +737,25 @@ main.wrap {
 }
 
 .nav-btn {
-  padding: 15px 10px;
-  border: 2px solid var(--border-strong);
+  padding: 14px 10px;
+  border: 2px solid var(--border);
   border-radius: 14px;
-  background: var(--card-deep);
-  color: var(--link);
+  background: var(--card);
+  color: var(--point);
   font: inherit;
   font-size: 19px;
   font-weight: 800;
   line-height: 1.3;
-  text-decoration: underline;
-  text-underline-offset: 3px;
   cursor: pointer;
 }
 
 .nav-btn:hover:not(:disabled) {
-  border-color: var(--link);
+  border-color: var(--point);
+  background: var(--point-tint);
 }
 
 .nav-btn:disabled {
   opacity: 0.45;
-  text-decoration: none;
   cursor: not-allowed;
 }
 
@@ -656,10 +774,10 @@ main.wrap {
 
 .page-num {
   padding: 9px 0;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border);
   border-radius: 10px;
-  background: var(--card-deep);
-  color: var(--sub);
+  background: var(--card);
+  color: var(--body);
   font: inherit;
   font-size: 16px;
   font-weight: 800;
@@ -668,13 +786,15 @@ main.wrap {
 }
 
 .page-num:hover {
-  border-color: var(--link);
+  border-color: var(--point);
+  background: var(--point-tint);
+  color: var(--point-strong);
 }
 
 .page-num[aria-current="true"] {
-  border-color: var(--link);
-  background: var(--link);
-  color: var(--primary-text);
+  border-color: var(--point);
+  background: var(--point);
+  color: #ffffff;
 }
 
 .manual-hint {
@@ -703,9 +823,9 @@ main.wrap {
   display: block;
   width: 100%;
   padding: 6px;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border);
   border-radius: 14px;
-  background: #f4f7fc;
+  background: var(--card-soft);
   cursor: zoom-in;
 }
 
@@ -718,7 +838,7 @@ main.wrap {
 
 .all-page figcaption {
   margin-top: 6px;
-  color: var(--sub);
+  color: var(--body);
   font-size: 16px;
   font-weight: 700;
   text-align: center;
@@ -741,26 +861,31 @@ main.wrap {
 
 .compare-card {
   padding: 18px 20px;
-  border: 1px solid var(--border);
+  border: 1px solid #dce5f0;
   border-radius: 14px;
-  background: var(--card-deep);
+  background: var(--card-soft);
 }
 
 .compare-best {
-  border: 2px solid var(--link);
-  background: #082247;
+  border: 2px solid var(--point);
+  background: var(--point-tint);
 }
 
 .compare-card h3 {
   margin: 0 0 8px;
-  color: var(--gold);
+  color: var(--text);
   font-size: 22px;
   line-height: 1.4;
+}
+
+.compare-best h3 {
+  color: var(--point);
 }
 
 .compare-card ul {
   margin: 0;
   padding-left: 22px;
+  color: var(--body);
   font-size: 18px;
 }
 
@@ -770,14 +895,14 @@ main.wrap {
 
 .compare-note {
   margin: 10px 0 0;
-  color: var(--sub);
+  color: var(--body);
   font-size: 16.5px;
   line-height: 1.65;
 }
 
 .sub-h {
   margin: 20px 0 8px;
-  color: var(--gold);
+  color: var(--point);
   font-size: 22px;
   line-height: 1.4;
 }
@@ -785,6 +910,7 @@ main.wrap {
 .steps {
   margin: 0;
   padding-left: 26px;
+  color: var(--body);
   font-size: 18.5px;
 }
 
@@ -809,9 +935,9 @@ main.wrap {
 
 .treasure-steps li {
   padding: 16px 18px;
-  border: 1px solid var(--border);
+  border: 1px solid #dce5f0;
   border-radius: 14px;
-  background: var(--card-deep);
+  background: var(--card-soft);
 }
 
 .treasure-steps h4 {
@@ -825,6 +951,7 @@ main.wrap {
   line-height: 1.45;
 }
 
+/* 카페 표준 카드의 파란 원 번호와 같은 모양 */
 .step-num {
   flex: 0 0 auto;
   display: inline-flex;
@@ -834,8 +961,8 @@ main.wrap {
   height: 34px;
   margin-top: 1px;
   border-radius: 50%;
-  background: var(--link);
-  color: var(--primary-text);
+  background: var(--point);
+  color: #ffffff;
   font-size: 19px;
   font-weight: 800;
   line-height: 1;
@@ -843,13 +970,17 @@ main.wrap {
 
 .treasure-steps p {
   margin: 0;
-  color: var(--text);
+  color: var(--body);
   font-size: 18px;
   line-height: 1.75;
 }
 
+.treasure-steps p + p {
+  margin-top: 6px;
+}
+
 .treasure-steps strong {
-  color: var(--gold);
+  color: var(--point);
   font-weight: 800;
 }
 
@@ -869,7 +1000,7 @@ main.wrap {
 
 .shot-btn-wide {
   max-width: 100%;
-  background: #081b3a;
+  background: var(--card-soft);
 }
 
 .shot-grid-wide {
@@ -879,9 +1010,9 @@ main.wrap {
 .shot {
   margin: 0;
   padding: 10px 10px 8px;
-  border: 1px solid var(--border);
+  border: 1px solid #dce5f0;
   border-radius: 14px;
-  background: var(--card-deep);
+  background: var(--card-soft);
   text-align: center;
 }
 
@@ -891,15 +1022,15 @@ main.wrap {
   max-width: 300px;
   margin: 0 auto;
   padding: 0;
-  border: 2px solid var(--border-strong);
+  border: 2px solid var(--border);
   border-radius: 12px;
-  background: #0a2146;
+  background: var(--card);
   overflow: hidden;
   cursor: zoom-in;
 }
 
 .shot-btn:hover {
-  border-color: var(--link);
+  border-color: var(--point);
 }
 
 .shot-btn img {
@@ -910,7 +1041,7 @@ main.wrap {
 
 .shot figcaption {
   margin-top: 8px;
-  color: var(--sub);
+  color: var(--body);
   font-size: 16.5px;
   font-weight: 700;
   line-height: 1.5;
@@ -919,6 +1050,7 @@ main.wrap {
 .tips {
   margin: 10px 0 0;
   padding-left: 24px;
+  color: var(--body);
   font-size: 18px;
 }
 
@@ -930,8 +1062,8 @@ main.wrap {
   margin: 0;
   padding: 10px 14px;
   border-top: 1px solid var(--border);
-  background: var(--card-deep);
-  color: var(--gold);
+  background: var(--card);
+  color: var(--point);
   font-size: 17.5px;
   font-weight: 800;
   line-height: 1.5;
@@ -951,7 +1083,7 @@ details {
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 14px;
-  background: var(--card-deep);
+  background: var(--card);
 }
 
 details summary {
@@ -964,20 +1096,21 @@ details summary {
 }
 
 details summary::marker {
-  color: var(--gold);
+  color: var(--point);
 }
 
 details summary:hover {
-  background: #0a2146;
+  background: #f1f6fc;
 }
 
 details[open] summary {
-  border-bottom: 1px solid var(--border);
-  color: var(--gold);
+  border-bottom: 1px solid var(--border-soft);
+  color: var(--point);
 }
 
 .faq-body {
   padding: 4px 18px 16px;
+  color: var(--body);
   font-size: 18px;
 }
 
@@ -991,7 +1124,8 @@ details[open] summary {
   margin-top: 26px;
   padding: 26px 18px 48px;
   border-top: 1px solid var(--border);
-  color: var(--sub);
+  background: var(--card);
+  color: var(--body);
   font-size: 16.5px;
   line-height: 1.75;
   text-align: center;
@@ -1009,11 +1143,11 @@ details[open] summary {
 }
 
 .footer-small {
-  color: var(--muted);
+  color: var(--muted-deep);
   font-size: 15px;
 }
 
-/* ───── 크게 보기 ───── */
+/* ───── 크게 보기 (라이트 표준) ───── */
 
 .lightbox {
   position: fixed;
@@ -1021,7 +1155,7 @@ details[open] summary {
   z-index: 1000;
   display: flex;
   flex-direction: column;
-  background: rgba(2, 10, 24, 0.97);
+  background: rgba(24, 34, 48, 0.55);
 }
 
 .lightbox-bar {
@@ -1031,7 +1165,7 @@ details[open] summary {
   gap: 12px;
   padding: 10px 14px;
   border-bottom: 1px solid var(--border);
-  background: var(--card-deep);
+  background: var(--card);
   color: var(--text);
   font-size: 18px;
   font-weight: 800;
@@ -1039,22 +1173,23 @@ details[open] summary {
 
 .lb-btn {
   padding: 10px 16px;
-  border: 2px solid var(--link);
+  border: 2px solid var(--point);
   border-radius: 12px;
-  background: var(--card-deep);
-  color: var(--link);
+  background: var(--card);
+  color: var(--point);
   font: inherit;
   font-size: 17px;
   font-weight: 800;
   line-height: 1.3;
-  text-decoration: underline;
-  text-underline-offset: 3px;
   cursor: pointer;
+}
+
+.lb-btn:hover:not(:disabled) {
+  background: var(--point-tint);
 }
 
 .lb-btn:disabled {
   opacity: 0.45;
-  text-decoration: none;
   cursor: not-allowed;
 }
 
@@ -1062,7 +1197,7 @@ details[open] summary {
   flex: 1 1 auto;
   overflow: auto;
   padding: 10px;
-  background: #f4f7fc;
+  background: var(--bg);
   touch-action: pan-x pan-y pinch-zoom;
   -webkit-overflow-scrolling: touch;
 }
@@ -1082,7 +1217,7 @@ details[open] summary {
   gap: 10px;
   padding: 10px 14px;
   border-top: 1px solid var(--border);
-  background: var(--card-deep);
+  background: var(--card);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1091,5 +1226,8 @@ details[open] summary {
   }
   .btn {
     transition: none;
+  }
+  .btn:hover {
+    transform: none;
   }
 }
